@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método F.E.L.I.N.A | Adrielle Saldanha | High Ticket</title>
+    
+    <!-- Google Fonts: Prata (Editorial) + Inter (Leitura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Prata&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-body: #ffffff;
+            --bg-section: #F9F8F4; /* Bege Areia Suave */
+            --primary: #A37E2C; /* Bronze/Ouro Antigo */
+            --primary-light: #d4af37;
+            --text-main: #1C1C1C; /* Preto Carvão */
+            --text-muted: #555555;
+            --alert: #D9534F;
+            --success: #2E7D32;
+            --dark-bg: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Prata', serif;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        /* --- UTILS --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        .text-center { text-align: center; }
+        .text-bronze { color: var(--primary); }
+        .uppercase { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 600; }
+        .section-padding { padding: 80px 0; }
+        
+        /* --- BUTTONS --- */
+        .btn-chic {
+            display: inline-flex; align-items: center; justify-content: center;
+            background-color: var(--text-main); color: #fff; padding: 22px 45px;
+            font-size: 1rem; text-transform: uppercase; letter-spacing: 1.5px;
+            text-decoration: none; transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative; overflow: hidden; border: 1px solid var(--text-main); font-weight: 600; cursor: pointer;
+        }
+        .btn-chic:hover { background-color: #fff; color: var(--text-main); }
+        .btn-full { width: 100%; max-width: 500px; }
+        .btn-gold { background-color: var(--primary); border-color: var(--primary); }
+        .btn-gold:hover { background-color: #fff; color: var(--primary); }
+
+        /* --- PROGRESS BAR --- */
+        .progress-wrap {
+            position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+            background: rgba(0,0,0,0.05); z-index: 2000;
+        }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.1s; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 100px 0 80px;
+            background: var(--bg-section);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .eyebrow {
+            padding: 8px 16px; border: 1px solid var(--primary); color: var(--primary);
+            font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; display: inline-block;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 24px; color: var(--text-main); max-width: 900px; }
+        
+        /* Correção de Alinhamento Solicitada */
+        .hero-subheadline {
+            font-size: 1.2rem; color: var(--text-muted); margin: 0 auto 40px; /* Margem auto centraliza horizontalmente */
+            max-width: 700px; text-align: center; display: block;
+        }
+        
+        /* VSL Player */
+        .vsl-container { width: 100%; max-width: 850px; margin: 0 auto 40px; position: relative; z-index: 10; }
+        .video-mask {
+            position: relative; padding-bottom: 56.25%; height: 0;
+            background: linear-gradient(135deg, #1c1c1c 0%, #3a2c0f 100%);
+            border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.2); cursor: pointer; overflow: hidden;
+        }
+        .play-btn {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90px; height: 90px; background: rgba(255,255,255,0.1); border-radius: 50%;
+            backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3);
+            display: flex; align-items: center; justify-content: center; animation: pulse 2s infinite;
+        }
+        .play-triangle {
+            width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 22px;
+            border-color: transparent transparent transparent #fff; margin-left: 5px;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .trust-bar {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+            margin-top: 30px; font-size: 0.9rem; color: #666;
+        }
+        .trust-item { display: flex; align-items: center; gap: 8px; }
+        .trust-item svg { width: 18px; height: 18px; stroke: var(--primary); }
+
+        /* --- DIAGNOSIS --- */
+        .diagnosis { background: #fff; }
+        .grid-pain {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-top: 50px;
+        }
+        .card-pain {
+            background: #F9F9F9; padding: 40px 30px; position: relative;
+            border: 1px solid transparent; transition: 0.3s;
+        }
+        .card-pain:hover { border-color: var(--primary); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .pain-index {
+            position: absolute; top: 20px; right: 20px; font-family: 'Prata';
+            font-size: 4rem; color: #E5E5E5; line-height: 1; pointer-events: none;
+        }
+        .card-pain h3 { font-size: 1.25rem; margin-bottom: 15px; position: relative; z-index: 2; font-family: 'Inter'; font-weight: 600; }
+        .card-pain p { font-size: 0.95rem; color: #666; position: relative; z-index: 2; }
+
+        /* --- AUTHORITY --- */
+        .authority { background: var(--bg-section); }
+        .auth-grid { display: grid; grid-template-columns: 40% 55%; gap: 5%; align-items: center; }
+        .auth-img img { width: 100%; display: block; box-shadow: 20px 20px 0 rgba(0,0,0,0.1); }
+        .quote-box {
+            border-left: 3px solid var(--primary); padding-left: 25px;
+            font-family: 'Prata'; font-size: 1.4rem; color: var(--primary); margin: 30px 0; line-height: 1.4;
+        }
+        .cred-grid { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+        .cred-item {
+            background: #fff; padding: 10px 20px; font-size: 0.8rem; font-weight: 600;
+            text-transform: uppercase; border: 1px solid #ddd; display: flex; align-items: center; gap: 8px;
+        }
+
+        /* --- COMPARISON --- */
+        .comparison { background: #fff; }
+        .compare-cols { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #eee; }
+        .col-header { padding: 30px; text-align: center; font-family: 'Prata'; font-size: 1.5rem; border-bottom: 1px solid #eee; }
+        .col-left .col-header { background: #FFF5F5; color: var(--alert); }
+        .col-right .col-header { background: #F4FBF6; color: var(--success); }
+        .compare-list { padding: 40px; }
+        .compare-item {
+            display: flex; align-items: start; gap: 15px; margin-bottom: 20px;
+            font-size: 1rem; color: #444; border-bottom: 1px solid #f5f5f5; padding-bottom: 15px;
+        }
+        .col-left .icon { color: var(--alert); font-weight: bold; }
+        .col-right .icon { color: var(--success); font-weight: bold; }
+
+        /* --- MODULES --- */
+        .modules { background: var(--dark-bg); color: #fff; }
+        .modules h2 { color: #fff; text-align: center; margin-bottom: 60px; }
+        .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .mod-card {
+            background: #1a1a1a; padding: 30px; border: 1px solid #333;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .mod-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .mod-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--primary); transform: scaleX(0); transition: 0.3s; transform-origin: left;
+        }
+        .mod-card:hover::before { transform: scaleX(1); }
+        .mod-title { font-size: 1.1rem; margin-bottom: 10px; color: #fff; font-weight: 600; }
+        .mod-desc { font-size: 0.9rem; color: #999; line-height: 1.6; }
+
+        /* --- SOCIAL PROOF (New Design: Wall of Love) --- */
+        .social { background: #fff; }
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .test-card-new {
+            background: #fff;
+            padding: 40px;
+            border: 1px solid #eee;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: 0.3s;
+        }
+        .test-card-new:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); border-color: var(--primary-light); }
+        
+        .quote-mark {
+            font-family: 'Prata';
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+            top: 20px; left: 20px;
+            line-height: 1;
+        }
+        .test-content {
+            position: relative; z-index: 2;
+            font-size: 1rem; color: #555;
+            font-style: italic; margin-bottom: 20px;
+        }
+        .test-author {
+            display: flex; align-items: center; gap: 15px;
+            border-top: 1px solid #f0f0f0; padding-top: 20px;
+        }
+        .test-avatar {
+            width: 45px; height: 45px; background: var(--text-main); color: #fff;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; letter-spacing: 1px;
+        }
+        .test-meta h5 { margin: 0; font-family: 'Inter'; font-weight: 700; font-size: 0.95rem; }
+        .test-meta span { font-size: 0.8rem; color: #888; }
+
+        /* --- BONUSES (New Design: Minimalist SVG) --- */
+        .bonuses { background: var(--bg-section); }
+        .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 50px; }
+        .bonus-card-sleek {
+            background: transparent;
+            border: 1px solid var(--primary);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .bonus-card-sleek:hover {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(163, 126, 44, 0.3);
+        }
+        
+        .bonus-icon-svg {
+            width: 50px; height: 50px;
+            stroke: var(--primary);
+            fill: none;
+            stroke-width: 1.5;
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+        .bonus-card-sleek:hover .bonus-icon-svg { stroke: #fff; transform: scale(1.1); }
+        
+        .bonus-card-sleek h4 { margin-bottom: 10px; font-weight: 600; font-size: 1.1rem; transition: 0.3s; }
+        .bonus-card-sleek p { font-size: 0.9rem; color: #666; margin-bottom: 15px; transition: 0.3s; }
+        .bonus-card-sleek:hover p { color: rgba(255,255,255,0.8); }
+        
+        .sleek-tag {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--text-main); font-weight: 700; margin-bottom: 20px; display: block;
+            transition: 0.3s;
+        }
+        .bonus-card-sleek:hover .sleek-tag { color: rgba(255,255,255,0.6); }
+
+        .price-line { font-size: 0.9rem; transition: 0.3s; }
+        .price-line .strike { text-decoration: line-through; opacity: 0.5; margin-right: 10px; }
+        .price-line .free { font-weight: 700; }
+
+        /* --- OFFER --- */
+        .offer { background: #111; color: #fff; padding: 100px 0; text-align: center; border-top: 4px solid var(--primary); }
+        .countdown {
+            display: inline-block; background: var(--alert); padding: 10px 30px;
+            border-radius: 50px; font-weight: 700; margin-bottom: 40px; animation: pulseRed 2s infinite;
+        }
+        @keyframes pulseRed { 0% {transform: scale(1);} 50% {transform: scale(1.05);} 100% {transform: scale(1);} }
+        .pricing-card {
+            background: #fff; color: #333; max-width: 600px; margin: 0 auto;
+            padding: 50px; position: relative; border-radius: 2px;
+        }
+        .price-big { font-family: 'Prata'; font-size: 4rem; line-height: 1; margin: 20px 0; color: #111; }
+        .deliverables { text-align: left; background: #f5f5f5; padding: 25px; margin: 30px 0; }
+        .check-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 0.95rem; }
+        .check-icon { color: var(--success); font-weight: bold; }
+
+        /* --- FAQ --- */
+        .faq { background: #fff; }
+        .faq-item { border-bottom: 1px solid #eee; margin-bottom: 10px; }
+        .faq-summary {
+            padding: 20px; cursor: pointer; list-style: none; font-weight: 600;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .faq-summary::-webkit-details-marker { display: none; }
+        .faq-summary::after { content: '+'; font-size: 1.5rem; color: var(--primary); }
+        details[open] .faq-summary::after { content: '-'; }
+        .faq-content { padding: 0 20px 20px; color: #666; font-size: 0.95rem; }
+
+        /* --- FLOATERS (UX) --- */
+        .toast-container {
+            position: fixed; bottom: 20px; left: 20px; z-index: 1000;
+            display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+        }
+        .toast {
+            background: #fff; padding: 15px 20px; width: 300px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 15px;
+            border-left: 4px solid var(--primary); transform: translateX(-150%);
+            transition: transform 0.5s ease; pointer-events: auto;
+        }
+        .toast.active { transform: translateX(0); }
+        .toast.scarcity { border-left-color: var(--alert); }
+        .sticky-cta {
+            position: fixed; bottom: 20px; right: 20px; z-index: 999; opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .sticky-cta.show { opacity: 1; pointer-events: auto; }
+
+        /* Exit Popup */
+        .popup-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 3000; display: none; align-items: center; justify-content: center;
+        }
+        .popup-box {
+            background: #fff; padding: 50px; width: 90%; max-width: 500px; text-align: center; position: relative;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.2rem; }
+            .auth-grid { grid-template-columns: 1fr; }
+            .auth-img { order: -1; margin-bottom: 30px; }
+            .compare-cols { grid-template-columns: 1fr; }
+            .sticky-cta { left: 20px; right: 20px; bottom: 10px; width: auto; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container text-center">
+            <span class="eyebrow">Estratégia de Posicionamento & Vendas High Ticket</span>
+            <h1>Atraia <b>Clientes Premium</b> com previsibilidade e feche contratos de alto valor em 180 dias.</h1>
+            
+            <!-- SUBHEADLINE CENTRALIZADA -->
+            <p class="hero-subheadline">
+                Pare de disputar preço no mercado ou depender da sorte de indicações. Descubra como aplicar o Método F.E.L.I.N.A para se tornar a única opção de compra do seu cliente, cobrando o que você realmente vale.
+            </p>
+
+            <!-- VSL Wrapper -->
+            <div class="vsl-container">
+                <div class="video-mask" onclick="alert('Vídeo iniciaria aqui.')">
+                    <div class="play-btn">
+                        <div class="play-triangle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#offer" class="btn-chic btn-full btn-gold">QUERO APLICAR O MÉTODO F.E.L.I.N.A ➔</a>
+
+            <div class="trust-bar">
+                <div class="trust-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Plano de 180 Dias
+                </div>
+                <div class="trust-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Método Validado
+                </div>
+                <div class="trust-item">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Acesso Imediato
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAGNOSTICO -->
+    <section class="section-padding diagnosis" id="dores">
+        <div class="container">
+            <h2 class="text-center">O Ciclo da Falência Invisível: Você está vivendo isso?</h2>
+            <div class="grid-pain">
+                <div class="card-pain">
+                    <span class="pain-index">01</span>
+                    <h3>Leilão de Preço</h3>
+                    <p>O cliente pede desconto o tempo todo e compara seu serviço premium com o concorrente mais barato. Você se sente desvalorizada.</p>
+                </div>
+                <div class="card-pain">
+                    <span class="pain-index">02</span>
+                    <h3>Montanha Russa</h3>
+                    <p>Um mês você fatura bem, no outro não sabe como pagar as contas. Zero previsibilidade de caixa gera ansiedade constante.</p>
+                </div>
+                <div class="card-pain">
+                    <span class="pain-index">03</span>
+                    <h3>Maldição da Indicação</h3>
+                    <p>Seus amigos não te indicam mais e você fica rezando para o telefone tocar. Você não tem controle nenhum da sua demanda.</p>
+                </div>
+                <div class="card-pain">
+                    <span class="pain-index">04</span>
+                    <h3>Cliente Sanguessuga</h3>
+                    <p>Você atrai clientes que exigem muito, pagam pouco e sugam toda sua energia mental e criativa, te levando ao burnout.</p>
+                </div>
+                <div class="card-pain">
+                    <span class="pain-index">05</span>
+                    <h3>Invisibilidade Digital</h3>
+                    <p>Você posta, posta e posta, mas sente que está falando sozinha. Ninguém vê autoridade no seu perfil, apenas "diquinhas".</p>
+                </div>
+                <div class="card-pain">
+                    <span class="pain-index">06</span>
+                    <h3>Síndrome da Impostora</h3>
+                    <p>Você é tecnicamente excelente, mas sente medo de cobrar mais caro porque acha que o cliente vai fugir ou rir do seu preço.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AUTHORITY -->
+    <section class="section-padding authority">
+        <div class="container auth-grid">
+            <div class="auth-img">
+                <!-- Imagem com Fallback -->
+                <img src="foto.png" alt="Adrielle Saldanha" onerror="this.style.display='none'; this.parentElement.style.backgroundColor='#ccc'; this.parentElement.style.height='400px';">
+            </div>
+            <div class="auth-text">
+                <span class="uppercase text-bronze">Sobre a Mentora</span>
+                <h2>Muito prazer, eu sou Adrielle Saldanha.</h2>
+                <p>Nos últimos anos, desenvolvi uma engenharia de vendas capaz de atrair o cliente que não questiona preço, apenas pergunta "onde eu passo o cartão?".</p>
+                
+                <div class="quote-box">
+                    "Não é sobre trabalhar mais. É sobre se posicionar de forma que o seu valor seja percebido antes mesmo de você abrir a boca."
+                </div>
+
+                <p>Deixei de disputar migalhas no mercado para ensinar centenas de profissionais a se tornarem a única opção de compra.</p>
+
+                <div class="cred-grid">
+                    <div class="cred-item">🏆 Especialista em Posicionamento</div>
+                    <div class="cred-item">📈 +500 Alunos Satisfeitos</div>
+                    <div class="cred-item">🧠 Criadora do Método F.E.L.I.N.A</div>
+                    <div class="cred-item">💎 Estratégias Validadas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section-padding comparison">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: 50px;">A Diferença entre o Comum e o Premium</h2>
+            <div class="compare-cols">
+                <!-- Esquerda -->
+                <div class="col-left">
+                    <div class="col-header">O Profissional Generalista</div>
+                    <div class="compare-list">
+                        <div class="compare-item"><span class="icon">✕</span> Disputa clientes por preço baixo.</div>
+                        <div class="compare-item"><span class="icon">✕</span> Sente culpa por cobrar o valor justo.</div>
+                        <div class="compare-item"><span class="icon">✕</span> Agenda lotada, bolso vazio (Burnout).</div>
+                        <div class="compare-item"><span class="icon">✕</span> Aceita qualquer cliente para pagar contas.</div>
+                        <div class="compare-item"><span class="icon">✕</span> Marketing baseado em "dicas" aleatórias.</div>
+                        <div class="compare-item"><span class="icon">✕</span> Medo constante de perder contratos.</div>
+                        <div class="compare-item"><span class="icon">✕</span> Dependência total do algoritmo.</div>
+                    </div>
+                </div>
+                <!-- Direita -->
+                <div class="col-right">
+                    <div class="col-header text-bronze">O Profissional F.E.L.I.N.A</div>
+                    <div class="compare-list">
+                        <div class="compare-item"><span class="icon">✓</span> É escolhido pelo posicionamento único.</div>
+                        <div class="compare-item"><span class="icon">✓</span> Cobra High Ticket com confiança inabalável.</div>
+                        <div class="compare-item"><span class="icon">✓</span> Trabalha menos e lucra mais (Margem alta).</div>
+                        <div class="compare-item"><span class="icon">✓</span> Demite clientes que não respeitam processos.</div>
+                        <div class="compare-item"><span class="icon">✓</span> Marketing intencional que gera desejo.</div>
+                        <div class="compare-item"><span class="icon">✓</span> Previsibilidade de caixa de 180 dias.</div>
+                        <div class="compare-item"><span class="icon">✓</span> Domina a própria audiência e demanda.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES (COM MÓDULO 9 ADICIONADO) -->
+    <section class="section-padding modules">
+        <div class="container">
+            <h2>A Jornada de 180 Dias</h2>
+            <div class="mod-grid">
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 01: Mentalidade Premium</div>
+                    <div class="mod-desc">Destravando a crença de não merecimento e assumindo a identidade de autoridade absoluta.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 02: O Cliente Ideal</div>
+                    <div class="mod-desc">Como mapear e encontrar quem tem dinheiro e urgência para te contratar agora (sem curiosos).</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 03: Posicionamento</div>
+                    <div class="mod-desc">A construção da sua imagem, bio e vitrine para gerar percepção de valor imediata.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 04: Oferta Irresistível</div>
+                    <div class="mod-desc">Criando pacotes e serviços High Ticket que tornam a comparação de preço irrelevante.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 05: Atração Estratégica</div>
+                    <div class="mod-desc">O fim das "diquinhas". Conteúdos que tocam na dor profunda e geram desejo de compra.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 06: Funil de Vendas</div>
+                    <div class="mod-desc">Técnicas para transformar seguidores em leads qualificados sem parecer desesperado.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 07: Script de Vendas</div>
+                    <div class="mod-desc">O roteiro exato para a reunião de fechamento. Como contornar objeções e fechar contratos caros.</div>
+                </div>
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 08: Entrega & LTV</div>
+                    <div class="mod-desc">Como entregar uma experiência WOW para que o cliente renove e traga outros clientes premium.</div>
+                </div>
+                <!-- NOVO MÓDULO ADICIONADO -->
+                <div class="mod-card">
+                    <div class="mod-title">Módulo 09: Gestão & Escala</div>
+                    <div class="mod-desc">Organizando a rotina e montando equipe para crescer sem virar escrava do próprio negócio.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF (NOVO DESIGN "WALL OF LOVE") -->
+    <section class="section-padding social">
+        <div class="container">
+            <h2 class="text-center">Quem aplicou, lucrou</h2>
+            
+            <div class="social-grid">
+                <!-- T1 -->
+                <div class="test-card-new">
+                    <div class="quote-mark">“</div>
+                    <p class="test-content">Fechei um contrato de R$ 15k em 20 dias. Antes eu cobrava 500 reais e o cliente achava caro. O ajuste de posicionamento mudou meu jogo completamente.</p>
+                    <div class="test-author">
+                        <div class="test-avatar">LC</div>
+                        <div class="test-meta">
+                            <h5>Lucas Costa</h5>
+                            <span>Consultor Financeiro</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- T2 -->
+                <div class="test-card-new">
+                    <div class="quote-mark">“</div>
+                    <p class="test-content">Eu tinha medo de cobrar consulta. Hoje cobro 3x mais que meus concorrentes e tenho fila de espera. O método FELINA é real e funciona rápido.</p>
+                    <div class="test-author">
+                        <div class="test-avatar">MT</div>
+                        <div class="test-meta">
+                            <h5>Maria Tereza</h5>
+                            <span>Advogada</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- T3 -->
+                <div class="test-card-new">
+                    <div class="quote-mark">“</div>
+                    <p class="test-content">Parei de fazer projeto de graça. Agora só atendo quem valoriza meu traço e paga antecipado. Recuperei o investimento do curso na primeira semana.</p>
+                    <div class="test-author">
+                        <div class="test-avatar">RB</div>
+                        <div class="test-meta">
+                            <h5>Rafael B.</h5>
+                            <span>Arquiteto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BONUSES (NOVO DESIGN COM SVG) -->
+    <section class="section-padding bonuses">
+        <div class="container">
+            <h2 class="text-center">Bônus Exclusivos</h2>
+            <div class="bonus-grid">
+                
+                <!-- Bônus 1 -->
+                <div class="bonus-card-sleek">
+                    <span class="sleek-tag">Bônus #1</span>
+                    <!-- Ícone SVG Balança/Contrato -->
+                    <svg class="bonus-icon-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v19M5 8h14M5 16h14M12 3c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8z" stroke="currentColor" fill="none"/>
+                        <path d="M8 21h8" stroke="currentColor"/>
+                        <path d="M12 3l-4 4M12 3l4 4" stroke="currentColor"/> 
+                        <!-- Placeholder abstrato para jurídico -->
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <h4>Contratos Blindados</h4>
+                    <p>Modelos jurídicos prontos para uso.</p>
+                    <div class="price-line">
+                        <span class="strike">R$ 497</span> <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bônus 2 -->
+                <div class="bonus-card-sleek">
+                    <span class="sleek-tag">Bônus #2</span>
+                    <!-- Ícone SVG Gráfico/Tráfego -->
+                    <svg class="bonus-icon-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <h4>Tráfego High Ticket</h4>
+                    <p>Masterclass de atração qualificada.</p>
+                    <div class="price-line">
+                        <span class="strike">R$ 997</span> <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bônus 3 -->
+                <div class="bonus-card-sleek">
+                    <span class="sleek-tag">Bônus #3</span>
+                    <!-- Ícone SVG Chat -->
+                    <svg class="bonus-icon-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <h4>Scripts de WhatsApp</h4>
+                    <p>Recuperação de vendas perdidas.</p>
+                    <div class="price-line">
+                        <span class="strike">R$ 297</span> <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+
+                <!-- Bônus 4 -->
+                <div class="bonus-card-sleek">
+                    <span class="sleek-tag">Bônus #4</span>
+                    <!-- Ícone SVG Câmera/Imagem -->
+                    <svg class="bonus-icon-svg" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                    <h4>Branding Pessoal</h4>
+                    <p>Workshop de Imagem Estratégica.</p>
+                    <div class="price-line">
+                        <span class="strike">R$ 497</span> <span class="free">GRÁTIS</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFER -->
+    <section class="offer" id="offer">
+        <div class="container">
+            <div class="countdown">
+                CONDIÇÃO ENCERRA EM: <span id="timer">00:14:59</span>
+            </div>
+            
+            <div class="pricing-card">
+                <h3 style="color:#000;">Acesso Completo + Bônus</h3>
+                <p style="color:#777; margin-top:10px;">De <span style="text-decoration:line-through;">R$ 1.997,00</span> por:</p>
+                
+                <div class="price-big">12x R$ 97,00</div>
+                <p style="color:#555; margin-bottom: 30px;">ou R$ 997,00 à vista</p>
+
+                <a href="#" class="btn-chic btn-full btn-gold" style="width:100%;">QUERO GARANTIR MINHA VAGA AGORA ➔</a>
+
+                <div class="deliverables">
+                    <div class="check-item"><span class="check-icon">✓</span> Curso Completo (8 Módulos)</div>
+                    <div class="check-item"><span class="check-icon">✓</span> 4 Bônus Exclusivos</div>
+                    <div class="check-item"><span class="check-icon">✓</span> Acesso por 1 Ano</div>
+                    <div class="check-item"><span class="check-icon">✓</span> Suporte na Plataforma</div>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:center; gap:10px; color:#555; font-size:0.9rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Garantia Incondicional de 7 Dias
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding faq">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom:40px;">Perguntas Frequentes</h2>
+            <div style="max-width:800px; margin:0 auto;">
+                <details class="faq-item">
+                    <summary class="faq-summary">O método serve para quem está começando do zero?</summary>
+                    <div class="faq-content">Sim. Na verdade, é o melhor cenário, pois você já começa sua carreira posicionada corretamente, sem vícios de cobrar barato.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-summary">Funciona para quem vende produtos físicos?</summary>
+                    <div class="faq-content">O foco principal é serviços e mentoria (High Ticket), mas os princípios de branding e desejo podem ser adaptados.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-summary">Em quanto tempo tenho resultados?</summary>
+                    <div class="faq-content">A promessa é a consolidação em 180 dias, mas temos alunos que fecham contratos na primeira semana apenas ajustando a oferta.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-summary">Preciso ter muitos seguidores?</summary>
+                    <div class="faq-content">Não. High Ticket é sobre qualidade de audiência, não quantidade. Você precisa de 1 cliente pagando 5k, não 100 pagando 50 reais.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-summary">Tenho suporte para tirar dúvidas?</summary>
+                    <div class="faq-content">Sim, você terá suporte dedicado dentro da área de membros do curso por 1 ano.</div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-summary">E se eu não me adaptar ao método?</summary>
+                    <div class="faq-content">Você tem 7 dias de garantia incondicional. Se não gostar, devolvemos 100% do seu dinheiro.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- UX FLOATERS -->
+    <div class="toast-container">
+        <!-- Sale Toast -->
+        <div id="toastSale" class="toast">
+            <div style="background:#eee; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;">👤</div>
+            <div>
+                <h5 id="buyerName" style="margin:0; font-size:0.9rem;">Nome</h5>
+                <p style="margin:0; font-size:0.75rem; color:#666;">Acabou de garantir sua vaga.</p>
+            </div>
+        </div>
+        <!-- Scarcity Toast -->
+        <div id="toastScarcity" class="toast scarcity">
+            <div style="background:#fff5f5; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:red;">🔥</div>
+            <div>
+                <h5 style="margin:0; font-size:0.9rem; color:var(--alert);">VAGAS ACABANDO</h5>
+                <p style="margin:0; font-size:0.75rem; color:#666;">Restam <b id="spots">30</b> vagas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky CTA -->
+    <a href="#offer" class="btn-chic btn-gold sticky-cta" id="stickyCTA">Quero Clientes Premium Agora</a>
+
+    <!-- Exit Popup -->
+    <div class="popup-overlay" id="exitPopup">
+        <div class="popup-box">
+            <span onclick="closePopup()" style="position:absolute; top:15px; right:20px; cursor:pointer; font-size:1.5rem;">&times;</span>
+            <h2 style="color:var(--alert); margin-bottom:10px;">ESPERE!</h2>
+            <p>Não vá embora de mãos vazias.</p>
+            <p style="margin: 20px 0;">Restam apenas <b style="color:var(--alert); font-size:1.2rem;" id="exitSpots">30</b> vagas com R$ 1.000 de desconto.</p>
+            <a href="#offer" class="btn-chic btn-full btn-gold" onclick="closePopup()">QUERO APROVEITAR O DESCONTO</a>
+        </div>
+    </div>
+
+    <script>
+        // 1. Progress Bar & Sticky CTA
+        window.addEventListener('scroll', () => {
+            let scrollTop = document.documentElement.scrollTop;
+            let docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+
+            // Sticky CTA Logic
+            const doresSection = document.getElementById('dores');
+            if(scrollTop > doresSection.offsetTop) {
+                document.getElementById('stickyCTA').classList.add('show');
+            } else {
+                document.getElementById('stickyCTA').classList.remove('show');
+            }
+        });
+
+        // 2. Notifications Logic (NOMES LIMPOS, SEM PROFISSÃO)
+        let spotsCount = 30;
+        const buyers = ["Ricardo", "Amanda", "Jorge", "Camila", "Ana", "Fernanda", "Pedro", "Juliana"];
+        
+        function cycleNotifications() {
+            // Show Sale
+            const saleToast = document.getElementById('toastSale');
+            document.getElementById('buyerName').innerText = buyers[Math.floor(Math.random() * buyers.length)];
+            saleToast.classList.add('active');
+
+            setTimeout(() => {
+                saleToast.classList.remove('active');
+                
+                // Then Show Scarcity
+                setTimeout(() => {
+                    if(spotsCount > 5) spotsCount -= Math.floor(Math.random() * 2) + 1;
+                    document.getElementById('spots').innerText = spotsCount;
+                    document.getElementById('exitSpots').innerText = spotsCount;
+                    
+                    const scarcityToast = document.getElementById('toastScarcity');
+                    scarcityToast.classList.add('active');
+
+                    setTimeout(() => {
+                        scarcityToast.classList.remove('active');
+                    }, 4000);
+
+                }, 1000);
+
+            }, 4000);
+        }
+        setInterval(cycleNotifications, 15000);
+        setTimeout(cycleNotifications, 5000);
+
+        // 3. Exit Intent
+        let popupShown = false;
+        document.addEventListener('mouseleave', (e) => {
+            if(e.clientY < 0 && !popupShown) {
+                document.getElementById('exitPopup').style.display = 'flex';
+                popupShown = true;
+            }
+        });
+        function closePopup() {
+            document.getElementById('exitPopup').style.display = 'none';
+        }
+
+        // 4. Countdown Timer (Visual only)
+        let time = 15 * 60; // 15 min
+        setInterval(() => {
+            let m = Math.floor(time / 60);
+            let s = time % 60;
+            m = m < 10 ? '0' + m : m;
+            s = s < 10 ? '0' + s : s;
+            document.getElementById('timer').innerText = `00:${m}:${s}`;
+            if(time > 0) time--;
+        }, 1000);
+    </script>
+</body>
+</html>
